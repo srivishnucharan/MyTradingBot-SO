@@ -28,6 +28,7 @@ DEFAULT_HOLIDAYS_FILE = "/market-holidays/nse_holidays.txt"
 
 BUILTIN_HOLIDAYS = frozenset(date.fromisoformat(d) for d in (
     # 2026 (NSE circular FAOP71777, 12 Dec 2025)
+    "2026-01-15",  # Maharashtra municipal elections (special, FAOP72262)
     "2026-01-26",  # Republic Day
     "2026-03-03",  # Holi
     "2026-03-26",  # Shri Ram Navami
