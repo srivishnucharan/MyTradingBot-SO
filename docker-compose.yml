@@ -9,6 +9,7 @@ services:
       - botdata:/app/logs
       - /var/run/docker.sock:/var/run/docker.sock
       - ./config/secrets.env:/app/config/secrets.env
+      - ${MARKET_HOLIDAYS_DIR:-/root/market-holidays}:/market-holidays:ro
     env_file: config/secrets.env
     environment:
       - COMPOSE_PROJECT=mytradingbot-so
@@ -25,6 +26,7 @@ services:
     volumes:
       - botdata:/app/logs
       - ./config/secrets.env:/app/config/secrets.env
+      - ${MARKET_HOLIDAYS_DIR:-/root/market-holidays}:/market-holidays:ro
     env_file: config/secrets.env
     depends_on:
       dashboard:
