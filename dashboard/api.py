@@ -35,6 +35,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse
 
 from data import store
+from data.market_calendar import is_trading_day
 
 log = logging.getLogger(__name__)
 
@@ -94,7 +95,7 @@ _IST = timezone(timedelta(hours=5, minutes=30))
 
 def _is_market_open() -> bool:
     now = datetime.now(_IST)
-    if now.weekday() >= 5:
+    if not is_trading_day(now):   # weekend or NSE holiday
         return False
     return dtime(9, 15) <= now.time() <= dtime(15, 30)
 

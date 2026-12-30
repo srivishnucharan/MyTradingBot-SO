@@ -29,6 +29,7 @@ from data.security_master import SecurityMaster
 from data.sentiment_engine import SentimentEngine, MacroSentiment
 from data.features import build_features
 from data import store
+from data.market_calendar import is_trading_day
 from agents.signal_agent import SignalAgent
 from agents.risk_agent import RiskAgent
 from agents.execution_agent import ExecutionAgent
@@ -330,7 +331,7 @@ class Orchestrator:
 
     def _market_open(self) -> bool:
         now = datetime.now(self._IST)
-        if now.weekday() >= 5:
+        if not is_trading_day(now):   # weekend or NSE holiday
             return False
         return self.market_open <= now.time() <= self.market_close
 
